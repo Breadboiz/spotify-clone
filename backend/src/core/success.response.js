@@ -1,0 +1,34 @@
+'use strict'
+
+const StatusCode = {
+    OK: 200,
+    CREATED: 201
+}
+const ReasonStatusCode = {
+    OK : "Success",
+    CREATED: "Created!"
+}
+class SuccessResponese{
+    constructor({message, statusCode = StatusCode.OK, reasonStatusCode = ReasonStatusCode.OK, metadata = {}}){
+        this.message = !message ? reasonStatusCode : message
+        this.status = statusCode
+        this.metadata = metadata
+    }
+    send(res, headers = {}){
+        return res.status(this.status).json(this)
+    }
+}
+class OK extends SuccessResponese {
+    constructor({message, metadata}){
+        super(message, metadata);
+    }
+}
+class CREATED extends SuccessResponese {
+    constructor ({message, statusCode = StatusCode.CREATED, reasonStatusCode = ReasonStatusCode.CREATED, metadata}) {
+      super({message,statusCode,reasonStatusCode, metadata})
+    }
+}
+
+module.exports = {
+     CREATED,OK, SuccessResponese
+}
